@@ -1,5 +1,7 @@
 # Local testing
 
+The suite targets DSH `0.2.3-alpha.3` (React 19 Web Client). Run the build from the repository checkout so it resolves the checkout's Vite installation.
+
 ## Unit tests and build
 
 ```sh

@@ -6,14 +6,14 @@
 
 **Architecture:** 入口先装 URL getter，再通过 `ctx.inject` 等待内置文件预览的 `documentPreviews`/`slots`/`locale` 服务；五种格式族各注册一个 `bytes-complete` 预览定义和懒加载 keyed 正文。容器解析在一次性 Web Worker 中完成，主线程只渲染有界结果；媒体、图片、字体、gzip/deflate 解压使用浏览器原生能力。
 
-**Tech Stack:** 浏览器 ES modules + React 18（宿主 module table）、`@deepseek-ai/dsh-client-ui-primitives`、Web Worker、`DecompressionStream`、`FontFace`、原生媒体元素、Node `node --test`、Vite 8（仅构建）。
+**Tech Stack:** 浏览器 ES modules + React 19（宿主 module table）、`@deepseek-ai/dsh-client-ui-primitives/client`、Web Worker、`DecompressionStream`、`FontFace`、原生媒体元素、Node `node --test`、Vite 8（仅构建）。
 
 **Spec:** `plugins/dsh-resource-url-compat/docs/DESIGN.md`（已批准）。
 
 ## Global Constraints
 
 - 交付形态：就地构建并热加载 `plugins/dsh-resource-url-compat`；该目录未被 git 跟踪，不主动 `git add`/commit。
-- 运行时不得新增 npm 依赖；只能使用宿主 module table 的 `react`、`react/jsx-runtime`、`react-dom`、`@deepseek-ai/dsh-client-ui-primitives`。
+- 运行时不得新增 npm 依赖；只能使用宿主 module table 的 `react`、`react/jsx-runtime`、`react-dom`、`@deepseek-ai/dsh-client-ui-primitives/client`。
 - 构建只用仓库根已有的 Vite 8；不改 `pnpm-lock.yaml`、不改 `packages/`。
 - 完整能力以 Chromium 124+ 为目标，Vite target `chrome100`；Safari/Firefox 和旧内核只保证探测后降级。
 - 用户文件内容只走 React 文本节点；禁止 `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`/`dangerouslySetInnerHTML`/`eval`/`new Function`/`importScripts`/`fetch`/`XMLHttpRequest`/`WebSocket`/`EventSource`。

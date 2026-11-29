@@ -2,6 +2,10 @@
 
 A DeepSeek Harness (DSH) bundle for Web clients whose Chromium core predates the WHATWG non-special-scheme host change. It repairs `dsh-resource://` address parsing so file previews, images, and every other resource-backed view can resolve their resource again, and adds native-first previews for files the built-in preview does not render.
 
+## Compatibility
+
+The bundle targets DSH `0.2.3-alpha.3` and later `0.2.x` releases; its manifest declares `engines.dsh: ^0.2.3-alpha.2`. The Client half runs on the host React 19 module table and uses public Client extension points only: the `documentPreviews` registry, the keyed `sidebar.right.tab.document` slot, `ctx.locale`, `ctx.effect`, and the module loader's `require.async` chunks. It reads no Slot DOM roots and injects no private theme or responsive source, so the standard props added in DSH 0.2.3 leave its behavior unchanged. Verified on DSH `0.2.3-alpha.3`: the URL probe leaves current Chromium untouched, media, font, archive, and binary previews render, and the browser console records no plugin errors. See [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) for the surface-by-surface review.
+
 ## The failure
 
 In some older Chromium builds, including WebView cores used by Android browsers, the URL parser leaves the host of a non-special scheme in the pathname. The exact affected versions vary; this host could not verify an old WebView. On a current desktop Chromium the probe succeeds and the plugin leaves the native getters untouched:

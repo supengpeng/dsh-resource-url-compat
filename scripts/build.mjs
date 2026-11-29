@@ -17,7 +17,11 @@ const PACKAGE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ENTRY_LIMIT = 48 * 1024
 const CHUNK_LIMIT = 96 * 1024
 const EXTERNALS = [
-  'react', 'react/jsx-runtime', 'react-dom', '@deepseek-ai/dsh-client-ui-primitives',
+  'react', 'react/jsx-runtime', 'react-dom',
+  // The `/client` specifier is the 0.2.3 form of the optional primitives package;
+  // the root spelling stays external for chunk sources written before it.
+  '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-primitives/client',
 ]
 
 /** Tokens that would execute or interpret file content, or reach the network. */

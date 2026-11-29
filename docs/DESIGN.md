@@ -2,7 +2,7 @@
 
 日期：2026-11-25
 范围：`plugins/dsh-resource-url-compat`
-状态：待批准
+状态：已实现（0.2.0；0.2.1 适配 DSH 0.2.3-alpha.3，见 `docs/COMPATIBILITY.md`）
 
 ## 1. 意图与为什么
 
@@ -151,7 +151,7 @@ Worker 独立校验 `v`、`kind`、`bytes.byteLength`、`limits` 数值范围；
 - 入口注册稳定的 `LazyBody` 组件；该组件在 mount 时调用 runtime 的 `loadChunk('./client.<family>.js')`。
 - 加载成功渲染 chunk 导出的 `Body`；失败显示本地化错误和 **Retry**（清掉失败 Promise 后重试）。
 - 不使用 `React.lazy`，避免 React 缓存 rejected import 造成“必须刷新页面”。
-- chunk 只依赖基线模块：`react`、`react/jsx-runtime`、`@deepseek-ai/dsh-client-ui-primitives`（可选）。不静态 import 其他功能插件。
+- chunk 只依赖基线模块：`react`、`react/jsx-runtime`、`@deepseek-ai/dsh-client-ui-primitives/client`（可选）。不静态 import 其他功能插件。
 
 ### 6.5 注册形态（实现者可直接照此写）
 
@@ -335,7 +335,7 @@ plugins/dsh-resource-url-compat/
 ```
 
 - `scripts/build.mjs` 用 Vite 8 的 Node `build` API（`configFile: false`，不加载仓库配置）：
-  - `src/entry.jsx` → `client.js`，CJS library，`minify: true`，`target: 'chrome100'`；`react`、`react/jsx-runtime`、`react-dom`、`@deepseek-ai/dsh-client-ui-primitives` 标为 external。
+  - `src/entry.jsx` → `client.js`，CJS library，`minify: true`，`target: 'chrome100'`；`react`、`react/jsx-runtime`、`react-dom`、`@deepseek-ai/dsh-client-ui-primitives/client` 标为 external。
   - 每个 `src/<family>/entry.jsx` → `client.<family>.js`，同样 CJS，作为 chunk 用 `chunk: 'client.<family>.js'` 注册。
   - worker 入口先用 Vite 打成 IIFE（`format: 'iife'`，`write: false` 取 code），把 code 通过 `define` 注入对应 chunk；不生成额外运行时文件，也不进入源码树。
   - 包装为 `window.__ModuleLoader__.load({ id, chunk?, factory(require) { const module={exports:{}}; const exports=module.exports; ...; return module.exports } })`；CJS 产物的 `require("react")` 由 factory 参数解析。

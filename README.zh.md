@@ -2,6 +2,10 @@
 
 面向 Web 客户端的 DeepSeek Harness（DSH）组合包。它修复旧版 Chromium 对 `dsh-resource://` 地址的解析，让文件预览、图片以及其他基于资源地址的视图重新可用；同时为内置预览不支持的格式增加原生优先的预览。
 
+## 兼容性
+
+组合包面向 DSH `0.2.3-alpha.3` 及之后的 `0.2.x` 版本，清单声明 `engines.dsh: ^0.2.3-alpha.2`。浏览器半运行在宿主 React 19 module table 上，只使用公开的客户端扩展点：`documentPreviews` 注册表、keyed 的 `sidebar.right.tab.document` slot、`ctx.locale`、`ctx.effect`，以及模块加载器的 `require.async` chunk。它不读取 Slot 的 DOM 根，也不注入私有的主题或响应式来源，因此 DSH 0.2.3 新增的标准 props 不改变它的行为。已在 DSH `0.2.3-alpha.3` 上验证：URL 探测在当前 Chromium 上不改动原生 getter，媒体、字体、压缩包与二进制预览正常渲染，浏览器控制台没有插件报错。逐项评审见 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)。
+
 ## 故障现象
 
 在部分旧版 Chromium（包括部分安卓浏览器使用的 WebView 内核）中，非标准协议的 URL 会把主机名留在路径里。具体受影响版本并不一致；本机没有旧 WebView 可供验证。在当前桌面 Chromium 上探测会直接通过，插件不会改动原生 getter：
